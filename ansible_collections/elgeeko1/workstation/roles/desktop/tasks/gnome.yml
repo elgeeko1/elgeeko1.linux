@@ -13,3 +13,16 @@
   changed_when: true
   ansible.builtin.command: |
     gsettings set org.gnome.nautilus.preferences always-use-location-entry true
+
+- name: Query gnome touchpad disable while typing setting
+  register: _desktop_r_touchpad_disable_while_typing
+  changed_when: false
+  check_mode: false
+  ansible.builtin.command: |
+    gsettings get org.gnome.desktop.peripherals.touchpad disable-while-typing
+
+- name: Gnome set touchpad disable while typing
+  when: _desktop_r_touchpad_disable_while_typing.stdout != (desktop_touchpad_disable_while_typing | string | lower)
+  changed_when: true
+  ansible.builtin.command: |
+    gsettings set org.gnome.desktop.peripherals.touchpad disable-while-typing {{ desktop_touchpad_disable_while_typing | string | lower }}

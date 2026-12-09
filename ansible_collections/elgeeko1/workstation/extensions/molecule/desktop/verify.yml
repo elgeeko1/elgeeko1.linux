@@ -25,3 +25,14 @@
       ansible.builtin.assert:
         that:
           - _verify_location_entry.stdout == 'true'
+
+    - name: Read the touchpad disable while typing setting
+      register: _verify_touchpad
+      changed_when: false
+      ansible.builtin.command:
+        cmd: gsettings get org.gnome.desktop.peripherals.touchpad disable-while-typing
+
+    - name: Assert the touchpad stays enabled while typing
+      ansible.builtin.assert:
+        that:
+          - _verify_touchpad.stdout == 'false'

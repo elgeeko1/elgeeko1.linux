@@ -4,4 +4,8 @@
 argument_specs:
   main:
     short_description: Configure GNOME desktop preferences for a user
-    options: {}
+    options:
+      desktop_touchpad_disable_while_typing:
+        description: Disable the touchpad while typing on the keyboard; false keeps the touchpad enabled while typing.
+        type: bool
+        default: false

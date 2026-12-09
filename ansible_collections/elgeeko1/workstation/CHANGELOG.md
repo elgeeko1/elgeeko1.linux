@@ -9,7 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- `desktop` shows an editable path in the Files toolbar and masks `systemd-networkd-wait-online`.
+- `desktop` shows an editable path in the Files toolbar, masks `systemd-networkd-wait-online`, and
+  disables the touchpad while typing when `desktop_touchpad_disable_while_typing` is true.
 - `passwordless_sudo` grants a user passwordless sudo.
 - `ssh_client` creates `~/.ssh/config.d` and includes its files from `~/.ssh/config`.
 

@@ -6,6 +6,7 @@ Configures GNOME desktop preferences for a user.
 
 - Shows an editable path in the Files toolbar instead of the folder buttons.
 - Masks `systemd-networkd-wait-online`, so boot does not wait for the network.
+- Sets whether GNOME disables the touchpad while typing. The touchpad stays enabled by default.
 
 ## Requirements
 
@@ -15,7 +16,9 @@ Configures GNOME desktop preferences for a user.
 
 <!-- BEGIN_ANSIBLE_DOCS -->
 
-None.
+| Variable | Type | Default | Description |
+| -- | -- | -- | -- |
+| `desktop_touchpad_disable_while_typing` | bool | `false` | Disable the touchpad while typing on the keyboard; false keeps the touchpad enabled while typing. |
 
 <!-- END_ANSIBLE_DOCS -->
 
