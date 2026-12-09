@@ -18,9 +18,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - **BREAKING:** `ubuntu` is renamed `ubuntu_debloat` and no longer depends on `core`.
 
-- **BREAKING:** `ubuntu_desktop_ux` is renamed `ubuntu_debloat_desktop`, and its Files toolbar,
-  `desktop` alias, and `systemd-networkd-wait-online` changes move to
-  `elgeeko1.workstation.desktop`.
+- **BREAKING:** `ubuntu_desktop_ux` is renamed `ubuntu_debloat_desktop`. Its Files toolbar and
+  `systemd-networkd-wait-online` changes move to `elgeeko1.workstation.desktop`, and its `desktop`
+  alias is removed.
 
 - **BREAKING:** Role variables take the prefix of their new role:
 

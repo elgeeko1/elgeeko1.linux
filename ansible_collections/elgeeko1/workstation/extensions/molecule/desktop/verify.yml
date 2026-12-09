@@ -4,16 +4,6 @@
   environment:
     XDG_RUNTIME_DIR: /run/user/{{ molecule_uid }}
   tasks:
-    - name: Read ~/.bash_aliases
-      register: _verify_aliases
-      ansible.builtin.slurp:
-        src: "{{ ansible_facts['env']['HOME'] }}/.bash_aliases"
-
-    - name: Assert the desktop alias is present
-      ansible.builtin.assert:
-        that:
-          - "'alias desktop=' in (_verify_aliases.content | b64decode)"
-
     - name: Stat the systemd-networkd-wait-online unit link
       register: _verify_wait_online
       ansible.builtin.stat:

@@ -9,8 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- `desktop` shows an editable path in the Files toolbar, adds a `desktop` alias, and masks
-  `systemd-networkd-wait-online`.
+- `desktop` shows an editable path in the Files toolbar and masks `systemd-networkd-wait-online`.
 - `passwordless_sudo` grants a user passwordless sudo.
 - `ssh_client` creates `~/.ssh/config.d` and includes its files from `~/.ssh/config`.
 
