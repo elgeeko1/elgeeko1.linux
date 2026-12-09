@@ -9,6 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `ubuntu_debloat_desktop` stops and masks the GNOME file indexer unless
+  `ubuntu_debloat_desktop_disable_file_indexer` is false.
 - `time` keeps the hardware clock in local time instead of UTC when `time_local_rtc` is true.
 
 ### Changed

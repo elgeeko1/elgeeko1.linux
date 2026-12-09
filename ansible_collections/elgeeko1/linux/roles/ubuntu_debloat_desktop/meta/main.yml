@@ -9,7 +9,7 @@
 ---
 galaxy_info:
   author: Jeff C. Jensen <11233838+elgeeko1@users.noreply.github.com>
-  description: "Debloat Ubuntu Desktop by removing bundled apps, problem reports, and the update notifier."
+  description: "Debloat Ubuntu Desktop by removing bundled apps, problem reports, the update notifier, and the file indexer."
   license: "MIT AND BSD-3-Clause"
   standalone: false
   platforms:

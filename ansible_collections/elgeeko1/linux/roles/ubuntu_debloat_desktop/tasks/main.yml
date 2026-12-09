@@ -10,5 +10,9 @@
 - name: Uninstall update notifications
   ansible.builtin.import_tasks: update_notifier.yml
 
+- name: Disable the GNOME file indexer
+  when: ubuntu_debloat_desktop_disable_file_indexer
+  ansible.builtin.include_tasks: file_indexer.yml
+
 - name: Perform scheduled reboot
   ansible.builtin.import_tasks: reboot.yml

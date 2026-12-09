@@ -1,13 +1,16 @@
 # elgeeko1.linux.ubuntu_debloat_desktop
 
-Debloats Ubuntu Desktop: removes bundled apps, GNOME problem reports, and the update notifier. Pair
-it with [`ubuntu_debloat`](../ubuntu_debloat/README.md).
+Debloats Ubuntu Desktop: removes bundled apps, GNOME problem reports, and the update notifier, and
+disables the GNOME file indexer. Pair it with [`ubuntu_debloat`](../ubuntu_debloat/README.md).
 
 ## Features
 
 - Removes gnome-initial-setup, LibreOffice, Rhythmbox, and Thunderbird.
 - Disables GNOME technical problem reports and clears `/var/crash`.
 - Removes the update notifier, the release upgrader, and unattended-upgrades.
+- Stops and masks the GNOME file indexer, Tracker or LocalSearch, so it cannot start again. The
+  Files app still searches by file name, but more slowly, and searching by file content and file
+  search from the Activities overview stop working.
 - Reboots when a change requires it.
 
 ## Requirements
@@ -19,7 +22,9 @@ it with [`ubuntu_debloat`](../ubuntu_debloat/README.md).
 
 <!-- BEGIN_ANSIBLE_DOCS -->
 
-None.
+| Variable | Type | Default | Description |
+| -- | -- | -- | -- |
+| `ubuntu_debloat_desktop_disable_file_indexer` | bool | `true` | Stop and mask the GNOME file indexer, so the Files app searches by file name only and the Activities overview finds no files; false leaves the indexer unchanged. |
 
 <!-- END_ANSIBLE_DOCS -->
 

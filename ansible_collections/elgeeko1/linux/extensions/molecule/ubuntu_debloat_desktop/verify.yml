@@ -24,3 +24,20 @@
       ansible.builtin.assert:
         that:
           - _verify_reports.stdout == 'false'
+
+    - name: Stat the file indexer unit links
+      loop:
+        - tracker-miner-fs-3.service
+        - localsearch-3.service
+      register: _verify_file_indexer
+      ansible.builtin.stat:
+        path: "{{ ansible_facts['env']['HOME'] }}/.config/systemd/user/{{ item }}"
+
+    - name: Assert the file indexer is masked
+      loop: "{{ _verify_file_indexer.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+      ansible.builtin.assert:
+        that:
+          - item.stat.islnk
+          - item.stat.lnk_source == '/dev/null'

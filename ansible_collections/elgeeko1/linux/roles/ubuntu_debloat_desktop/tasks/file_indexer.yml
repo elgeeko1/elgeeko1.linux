@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: (c) 2026 Jeff C. Jensen
+# SPDX-License-Identifier: MIT
+---
+# GNOME 47 renamed the Tracker file indexer to LocalSearch. Each host has one of the two units, and
+# masking a unit that is not installed succeeds. A masked unit cannot start, not even on a D-Bus
+# request from Files or the Activities overview.
+- name: Mask the GNOME file indexer
+  loop:
+    - tracker-miner-fs-3.service
+    - localsearch-3.service
+  register: _ubuntu_debloat_desktop_r_file_indexer
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    scope: user
+    masked: true
+
+# the status reports the state from before the mask, and stopping a unit that is not installed fails
+- name: Stop the running GNOME file indexer
+  loop: >-
+    {{ _ubuntu_debloat_desktop_r_file_indexer.results
+       | selectattr('status.ActiveState', 'defined')
+       | selectattr('status.ActiveState', 'equalto', 'active')
+       | map(attribute='item') }}
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    scope: user
+    state: stopped

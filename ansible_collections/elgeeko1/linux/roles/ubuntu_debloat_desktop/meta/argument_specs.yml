@@ -3,5 +3,11 @@
 ---
 argument_specs:
   main:
-    short_description: Debloat Ubuntu Desktop by removing bundled apps, problem reports, and the update notifier
-    options: {}
+    short_description: Debloat Ubuntu Desktop by removing bundled apps, problem reports, the update notifier, and the file indexer
+    options:
+      ubuntu_debloat_desktop_disable_file_indexer:
+        description: >-
+          Stop and mask the GNOME file indexer, so the Files app searches by file name only and the Activities overview
+          finds no files; false leaves the indexer unchanged.
+        type: bool
+        default: true
